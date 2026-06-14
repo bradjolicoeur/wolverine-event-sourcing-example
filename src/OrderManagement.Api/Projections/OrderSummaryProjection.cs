@@ -10,7 +10,7 @@ namespace OrderManagement.Api.Projections;
 /// OrderSummary is always consistent with the event stream at commit time.
 /// Use for data that needs to be immediately queryable after a command returns.
 /// </summary>
-public class OrderSummaryProjection : SingleStreamProjection<OrderSummary, Guid>
+public partial class OrderSummaryProjection : SingleStreamProjection<OrderSummary, Guid>
 {
     public OrderSummary Create(OrderPlaced e) => new()
     {

@@ -10,7 +10,7 @@ namespace OrderManagement.Api.Projections;
 /// OrderTimeline has a slight lag after write but doesn't slow down command processing.
 /// Use for audit trails, history views, or heavy aggregations.
 /// </summary>
-public class OrderTimelineProjection : SingleStreamProjection<OrderTimeline, Guid>
+public partial class OrderTimelineProjection : SingleStreamProjection<OrderTimeline, Guid>
 {
     public OrderTimeline Create(OrderPlaced e) => new()
     {
