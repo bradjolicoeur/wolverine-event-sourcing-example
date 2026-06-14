@@ -24,7 +24,7 @@ Content-Type: {{contentType}}
 # Grab the orderId from the step 1 response and paste it here.
 ###############################################################################
 
-@orderId = 00000000-0000-0000-0000-000000000000
+@orderId = b6ca59e0-e9f0-4546-b8f4-d8ee862f8bab
 
 ###############################################################################
 # STEP 2 — Read the order summary (inline projection — always consistent)
