@@ -10,13 +10,21 @@ using Wolverine.Marten;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Aspire service defaults: OpenTelemetry, health checks, service discovery
+builder.AddServiceDefaults();
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+// When running via the Aspire AppHost, the connection string is injected automatically
+// via environment variable (ConnectionStrings__order-management).
+// The fallback is used when running the API directly without Aspire.
 builder.Services.AddMarten(opts =>
 {
-    opts.Connection(builder.Configuration.GetConnectionString("Postgres")
-        ?? throw new InvalidOperationException("Connection string 'Postgres' is missing."));
+    opts.Connection(builder.Configuration.GetConnectionString("order-management")
+        ?? builder.Configuration.GetConnectionString("Postgres")
+        ?? throw new InvalidOperationException(
+            "No connection string found. Run via Aspire AppHost or set ConnectionStrings:Postgres in appsettings."));
 
     // Development only — create or update schema objects automatically.
     // Use AutoCreate.None in production and run migrations explicitly via the CLI.
@@ -55,6 +63,8 @@ builder.Host.UseWolverine(opts =>
 builder.Services.AddWolverineHttp();
 
 var app = builder.Build();
+
+app.MapDefaultEndpoints(); // Aspire health check and liveness endpoints
 
 if (app.Environment.IsDevelopment())
 {

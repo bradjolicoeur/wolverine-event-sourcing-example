@@ -22,29 +22,26 @@ This example demonstrates the Marten + Wolverine integration using an order mana
 ## Prerequisites
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) — used by Aspire to spin up the PostgreSQL container
 
 ## Running the Example
 
-**1. Start PostgreSQL:**
+**1. Start everything via Aspire:**
 
 ```bash
-docker compose up -d
+dotnet run --project AppHost
 ```
 
-**2. Run the API:**
+Aspire starts a PostgreSQL container automatically and launches the API. The Aspire dashboard opens in your browser and shows live logs, traces, and resource health.
+
+**2. Open Swagger UI:**
+
+The Aspire dashboard shows the API's assigned port. Open `https://localhost:{port}/swagger` to explore the endpoints.
+
+**3. Run the unit tests (no database required):**
 
 ```bash
-cd src/OrderManagement.Api
-dotnet run
-```
-
-Swagger UI is available at `https://localhost:{port}/swagger`.
-
-**3. Run the tests:**
-
-```bash
-dotnet test
+dotnet test tests/OrderManagement.Tests
 ```
 
 ## Trying It Out
@@ -111,6 +108,10 @@ dotnet run -- describe
 ## Project Structure
 
 ```
+AppHost/
+  AppHost.cs                  — Aspire orchestration (PostgreSQL + API)
+ServiceDefaults/
+  Extensions.cs               — shared Aspire defaults (telemetry, health checks)
 src/
   OrderManagement.Api/
     Domain/

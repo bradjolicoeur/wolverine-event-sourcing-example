@@ -15,4 +15,8 @@
     <PackageReference Include="WolverineFx.Marten" Version="6.8.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\ServiceDefaults\WolverineEventSourcing.ServiceDefaults.csproj" />
+  </ItemGroup>
+
 </Project>

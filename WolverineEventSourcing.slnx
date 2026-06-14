@@ -1,4 +1,10 @@
 <Solution>
+  <Folder Name="/AppHost/">
+    <Project Path="AppHost/WolverineEventSourcing.AppHost.csproj" />
+  </Folder>
+  <Folder Name="/ServiceDefaults/">
+    <Project Path="ServiceDefaults/WolverineEventSourcing.ServiceDefaults.csproj" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/OrderManagement.Api/OrderManagement.Api.csproj" />
   </Folder>
