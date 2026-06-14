@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Wolverine;
 using Wolverine.Http;
 
-namespace OrderManagement.Api.Handlers;
+namespace OrderManagement.Api.Endpoints;
 
 /// <summary>
 /// HTTP endpoints for order state transitions.
