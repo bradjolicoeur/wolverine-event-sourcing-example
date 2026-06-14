@@ -21,7 +21,7 @@ This example demonstrates the Marten + Wolverine integration using an order mana
 
 ## Prerequisites
 
-- [.NET 9 SDK](https://dotnet.microsoft.com/download)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 
 ## Running the Example
