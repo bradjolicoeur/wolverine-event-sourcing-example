@@ -10,14 +10,15 @@ This example demonstrates the Marten + Wolverine integration using an order mana
 |---|---|
 | Domain aggregate with Apply methods | `src/OrderManagement.Api/Domain/Order.cs` |
 | Domain events (immutable records) | `src/OrderManagement.Api/Domain/Events.cs` |
-| New stream via `IStartStream` side effect | `src/OrderManagement.Api/Handlers/PlaceOrderEndpoint.cs` |
+| New stream via `IStartStream` side effect | `src/OrderManagement.Api/Endpoints/PlaceOrderEndpoint.cs` |
 | `[AggregateHandler]` — load, mutate, append | `src/OrderManagement.Api/Handlers/ValidateOrderHandler.cs` |
 | Cascading a message alongside an event | `src/OrderManagement.Api/Handlers/FulfillOrderHandler.cs` |
 | Inline projection (always consistent) | `src/OrderManagement.Api/Projections/OrderSummaryProjection.cs` |
 | Async projection (background daemon) | `src/OrderManagement.Api/Projections/OrderTimelineProjection.cs` |
-| Query endpoints (CQRS read side) | `src/OrderManagement.Api/Endpoints/OrderQueryEndpoints.cs` |
+| HTTP endpoints (command + query) | `src/OrderManagement.Api/Endpoints/` |
 | Marten + Wolverine wiring | `src/OrderManagement.Api/Program.cs` |
 | Aggregate unit tests (no database) | `tests/OrderManagement.Tests/Domain/OrderAggregateTests.cs` |
+| REST client walkthrough | `order-management.http` |
 
 ## Prerequisites
 
@@ -46,7 +47,11 @@ dotnet test tests/OrderManagement.Tests
 
 ## Trying It Out
 
-The Swagger UI exposes all endpoints. A typical order lifecycle:
+A [`order-management.http`](./order-management.http) file is included at the repo root for the [VS Code REST Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client) extension. It walks through the full order lifecycle — place, validate, fulfill, complete, and cancel — with the `orderId` automatically extracted from the step 1 response (no copy/paste needed).
+
+Update `@host` at the top of the file to match the port shown in the Aspire dashboard, then run the requests top-to-bottom.
+
+Alternatively, the Swagger UI exposes all endpoints. A typical order lifecycle:
 
 ```
 POST /api/orders
