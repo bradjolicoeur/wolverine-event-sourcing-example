@@ -8,7 +8,7 @@
 
 ###############################################################################
 # STEP 1 — Place an order
-# Copy the returned orderId (guid) into @orderId below before running step 2.
+# The @name tag lets subsequent requests reference this response automatically.
 ###############################################################################
 
 # @name placeOrder
@@ -21,10 +21,11 @@ Content-Type: {{contentType}}
 }
 
 ###############################################################################
-# Grab the orderId from the step 1 response and paste it here.
+# orderId is extracted from the step 1 response — no manual copy/paste needed.
+# CreationResponse<Guid> returns { "url": "...", "value": "<guid>" }
 ###############################################################################
 
-@orderId = 969a48d7-67b0-44c5-88f5-10c081386697
+@orderId = {{placeOrder.response.body.$.value}}
 
 ###############################################################################
 # STEP 2 — Read the order summary (inline projection — always consistent)
@@ -87,10 +88,9 @@ GET {{host}}/api/orders
 
 ###############################################################################
 # ALTERNATE PATH — Cancel instead of fulfilling
-# Restart from step 1 with a new order, then run steps below.
+# Run STEP 1 first to place a new order, then run the cancel below.
 ###############################################################################
 
-# @name cancelOrder
 POST {{host}}/api/orders/{{orderId}}/cancel
 Content-Type: {{contentType}}
 
