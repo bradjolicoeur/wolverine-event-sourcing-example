@@ -3,6 +3,7 @@ using JasperFx.Events.Daemon;
 using JasperFx.Events.Projections;
 using Marten;
 using Marten.Events.Projections;
+using OrderManagement.Api.Infrastructure;
 using OrderManagement.Api.Projections;
 using Wolverine;
 using Wolverine.Http;
@@ -13,6 +14,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Aspire service defaults: OpenTelemetry, health checks, service discovery
 builder.AddServiceDefaults();
 
+builder.Services.AddExceptionHandler<ExceptionHandler>();
+builder.Services.AddProblemDetails();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -65,6 +68,7 @@ builder.Services.AddWolverineHttp();
 var app = builder.Build();
 
 app.MapDefaultEndpoints(); // Aspire health check and liveness endpoints
+app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {
