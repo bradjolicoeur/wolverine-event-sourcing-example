@@ -3,7 +3,7 @@
 # Run via Aspire: dotnet run --project AppHost
 # Then update @host below with the port shown in the Aspire dashboard.
 
-@host = https://localhost:7XXX
+@host = https://localhost:7210
 @contentType = application/json
 
 ###############################################################################
