@@ -14,8 +14,6 @@ var builder = WebApplication.CreateBuilder(args);
 // Aspire service defaults: OpenTelemetry, health checks, service discovery
 builder.AddServiceDefaults();
 
-builder.Services.AddExceptionHandler<ExceptionHandler>();
-builder.Services.AddProblemDetails();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -68,7 +66,6 @@ builder.Services.AddWolverineHttp();
 var app = builder.Build();
 
 app.MapDefaultEndpoints(); // Aspire health check and liveness endpoints
-app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {
@@ -76,7 +73,10 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.MapWolverineEndpoints();
+// HttpExceptionMiddleware.OnException methods are code-generated into every
+// endpoint's try/catch by Wolverine at startup — no runtime overhead.
+app.MapWolverineEndpoints(opts =>
+    opts.AddMiddleware(typeof(HttpExceptionMiddleware)));
 
 // RunJasperFxCommands enables the CLI (dotnet run -- db-apply, describe, etc.)
 // and falls through to app.RunAsync() when no command-line argument is given.
