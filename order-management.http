@@ -1,0 +1,105 @@
+# Order Management API — walkthrough
+# Requires the REST Client extension (VS Code) or JetBrains HTTP Client.
+# Run via Aspire: dotnet run --project AppHost
+# Then update @host below with the port shown in the Aspire dashboard.
+
+@host = https://localhost:7XXX
+@contentType = application/json
+
+###############################################################################
+# STEP 1 — Place an order
+# Copy the returned orderId (guid) into @orderId below before running step 2.
+###############################################################################
+
+# @name placeOrder
+POST {{host}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "total": 149.99
+}
+
+###############################################################################
+# Grab the orderId from the step 1 response and paste it here.
+###############################################################################
+
+@orderId = 00000000-0000-0000-0000-000000000000
+
+###############################################################################
+# STEP 2 — Read the order summary (inline projection — always consistent)
+###############################################################################
+
+GET {{host}}/api/orders/{{orderId}}
+
+###############################################################################
+# STEP 3 — Validate the order
+###############################################################################
+
+POST {{host}}/api/orders/{{orderId}}/validate
+
+###############################################################################
+# STEP 4 — Read summary again — status should now be "Validated"
+###############################################################################
+
+GET {{host}}/api/orders/{{orderId}}
+
+###############################################################################
+# STEP 5 — Fulfill the order
+###############################################################################
+
+POST {{host}}/api/orders/{{orderId}}/fulfill
+Content-Type: {{contentType}}
+
+{
+  "trackingNumber": "TRACK-ABC123"
+}
+
+###############################################################################
+# STEP 6 — Complete the order
+###############################################################################
+
+POST {{host}}/api/orders/{{orderId}}/complete
+
+###############################################################################
+# STEP 7 — Final summary (status: "Completed", trackingNumber populated)
+###############################################################################
+
+GET {{host}}/api/orders/{{orderId}}
+
+###############################################################################
+# STEP 8 — Timeline (async projection — may show slight lag on first read)
+###############################################################################
+
+GET {{host}}/api/orders/{{orderId}}/timeline
+
+###############################################################################
+# STEP 9 — Raw event stream (every event in order)
+###############################################################################
+
+GET {{host}}/api/orders/{{orderId}}/events
+
+###############################################################################
+# STEP 10 — List all orders
+###############################################################################
+
+GET {{host}}/api/orders
+
+###############################################################################
+# ALTERNATE PATH — Cancel instead of fulfilling
+# Restart from step 1 with a new order, then run steps below.
+###############################################################################
+
+# @name cancelOrder
+POST {{host}}/api/orders/{{orderId}}/cancel
+Content-Type: {{contentType}}
+
+{
+  "reason": "Customer requested cancellation"
+}
+
+###############################################################################
+# Verify the cancelled order
+###############################################################################
+
+GET {{host}}/api/orders/{{orderId}}
