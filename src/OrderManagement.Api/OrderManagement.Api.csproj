@@ -13,6 +13,7 @@
     <PackageReference Include="WolverineFx" Version="6.8.0" />
     <PackageReference Include="WolverineFx.Http" Version="6.8.0" />
     <PackageReference Include="WolverineFx.Marten" Version="6.8.0" />
+    <PackageReference Include="WolverineFx.RuntimeCompilation" Version="6.8.0" />
   </ItemGroup>
 
   <ItemGroup>
